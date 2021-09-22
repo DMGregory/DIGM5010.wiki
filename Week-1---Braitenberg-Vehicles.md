@@ -43,6 +43,10 @@ I've already had some fun building on this foundation. I found I could create an
 
 I've tested this out with a vehicle I've nicknamed "Rudolph" for its glowing nose. It's a type-2b-style vehicle that drives toward sources of "scent" stimulus, and emits light proportional to the amount of scent it detects. This leads to "predation"-like reactions, where a light-seeking 2b vehicle can detect Rudolph "feeding" and is driven to pursue and "pounce" on it.
 
+![Animated gif showing Rudolph and a light-seeking Vehicle 2b](https://github.com/DMGregory/DIGM5010/blob/main/Week1/runrunrudolph.gif?raw=true)
+
+> Rudolph (with the pointy antlers and * emitter near his nose) drives through a cloud of scent (green), and is chased by a light-seeking 2b vehicle before escaping past the map's wrap-around threshold.
+
     let rudolph = new Vehicle(
       Math.random() * canvas.width,
       Math.random() * canvas.height,
