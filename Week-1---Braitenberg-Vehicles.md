@@ -29,7 +29,7 @@ I added a function to the `Vehicle` class to add a new attachment and return tha
           .connect(vehicle.attach(new LightSensor(10, 25)), 1.0);   
     
         // Add a wheel on the left side, wired to a light sensor on the left side.
-        // (the negative sensitivty is because this weel is turned the opposity way)
+        // (the negative sensitivty is because this wheel is turned the opposity way)
         vehicle
           .attach(new Wheel(-10, -15, Math.PI))
           .connect(vehicle.attach(new LightSensor(-10, 25)), -1.0);
