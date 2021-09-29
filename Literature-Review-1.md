@@ -12,7 +12,6 @@
 
   A procedural generation technique that models the content to be generated as a collection of nodes connected by edges representing relationships (such as proximity or sequence). A designer authors rules that allow certain patterns of connected nodes to be replaced or elaborated with other patterns - such as describing how a high-level outline like "start -> overcome obstacle -> end" can be achieved through more concrete steps like "start -> defeat monster -> get key -> cross pit -> unlock door -> end". This approach was popularized for game PCG by [Joris Dormans's 2010 paper Adventures in Level Design](http://www.pcgworkshop.com/archive/dormans2010adventures.pdf).
 
-
 - **Wave Function Collapse (WFC)**
 
   An **AI constraint-solving algorithm** [originally introduced by Maxim Gumin in 2016](https://twitter.com/ExUtumno/status/781833475884277760), and inspired by analogy with quantum mechanics. Unsolved parts of the problem - commonly blank areas of the image in texture synthesis or empty regions of a video game level to be designed - are considered to be in a "superposition" of all possible states with associated probability weights. Those with the least uncertainty are pseudo-randomly "collapsed" down to one of the remaining possibilities, and the consequences of that choice are propagated through the probabilities of the remaining unsolved parts.
@@ -27,7 +26,7 @@ But as a local constraint-solving algorithm, it **struggles to incorporate large
 
 **It's still unclear how game designers and level designers can best work with this technology to support game content creation.**
 
-I want to research ways this algorithm has been applied, modified, and hybridized with other techniques, and **design a novel workflow** incorporating WFC where the AI can help solve **larger scale** or more **semantically-meaningful** parts of the game level creation problem.
+I want to research ways this algorithm has been applied, modified, and hybridized with other techniques, and **design a novel workflow** incorporating WFC where the AI can help solve **larger scale** or more **semantically-meaningful** parts of the game level creation problem. I have a suspicion that drawing connections between generative graph grammars and WFC may prove fruitful here.
 
 # Initial Reading List:
 
@@ -44,22 +43,29 @@ I want to research ways this algorithm has been applied, modified, and hybridize
 - Sandhu, Arunpreet, Zeyuan Chen, and Joshua McCoy. “Enhancing Wave Function Collapse with Design-Level Constraints.” In Proceedings of the 14th International Conference on the Foundations of Digital Games, 1–9. San Luis Obispo California USA: ACM, 2019. https://doi.org/10.1145/3337722.3337752.
 - Scurti, Hugo, and Clark Verbrugge. “Generating Paths with WFC,” August 13, 2018. https://arxiv.org/abs/1808.04317v1.
 
-## Generating Larger-Scale Structure
+## Generating Larger-Scale Structures
 
+- Beekman, L. J. D. “Procedural Location Generation with Weighted Attribute Grammars.” Info:eu-repo/semantics/bachelorThesis. University of Twente, July 2, 2021. http://essay.utwente.nl/87002/.
 - Biggs, Michael, Ute Fischer, and Michael Nitsche. “Supporting Wayfinding through Patterns within Procedurally Generated Virtual Environments.” In Proceedings of the 2008 ACM SIGGRAPH Symposium on Video Games, 123–28. Sandbox ’08. New York, NY, USA: Association for Computing Machinery, 2008. https://doi.org/10.1145/1401843.1401866.
 - Dahlskog, Steve, and Julian Togelius. “Patterns as Objectives for Level Generation.” ACM Digital Library, 2013. http://urn.kb.se/resolve?urn=urn:nbn:se:mau:diva-16753.
 - Dormans, Joris. “Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games.” In Proceedings of the 2010 Workshop on Procedural Content Generation in Games, 1–8. PCGames ’10. New York, NY, USA: Association for Computing Machinery, 2010. https://doi.org/10.1145/1814256.1814257.
 - Giacomello, Edoardo, Pier Luca Lanzi, and Daniele Loiacono. “Searching the Latent Space of a Generative Adversarial Network to Generate DOOM Levels.” In 2019 IEEE Conference on Games (CoG), 1–8, 2019. https://doi.org/10.1109/CIG.2019.8848011.
 - Green, Michael Cerny, Ahmed Khalifa, Athoug Alsoughayer, Divyesh Surana, Antonios Liapis, and Julian Togelius. “Two-Step Constructive Approaches for Dungeon Generation,” June 11, 2019. https://arxiv.org/abs/1906.04660v1.
+- Gutierrez, Jake, and Jacob Schrum. “Generative Adversarial Network Rooms in Generative Graph Grammar Dungeons for The Legend of Zelda.” In 2020 IEEE Congress on Evolutionary Computation (CEC), 1–8, 2020. https://doi.org/10.1109/CEC48606.2020.9185631.
 - Guzdial, Matthew, and Mark Riedl. “Learning to Blend Computer Game Levels,” March 8, 2016. https://arxiv.org/abs/1603.02738v1.
+- Huack, Eduardo, and Claus Aranha. “Automatic Generation of Super Mario Levels via Graph Grammars.” Accessed September 29, 2021. https://ieeexplore.ieee.org/abstract/document/9231526/.
 - Jain, Rishabh, Aaron Isaksen, Christoffer Holmga, and Julian Togelius. “Autoencoders for Level Generation, Repair, and Recognition,” 2016, 9.
+- Liu, Yufeng, Xiaoqin Zeng, Yang Zou, and Kang Zhang. “A Graph Grammar-Based Approach for Graph Layout.” Software: Practice and Experience 48, no. 9 (2018): 1523–35. https://doi.org/10.1002/spe.2588.
 - Osborn, Joseph C., Brian Lambrigger, and Michael Mateas. “HyPED: Modeling and Analyzing Action Games as Hybrid Systems.” In Thirteenth Artificial Intelligence and Interactive Digital Entertainment Conference, 2017. https://www.aaai.org/ocs/index.php/AIIDE/AIIDE17/paper/view/15900.
+- Sarkar, Anurag, and Seth Cooper. “Procedural Content Generation Using Behavior Trees (PCGBT).” ArXiv:2107.06638 [Cs], June 24, 2021. http://arxiv.org/abs/2107.06638.
 - Shaker, Noor, Antonios Liapis, Julian Togelius, Ricardo Lopes, and Rafael Bidarra. “Constructive Generation Methods for Dungeons and Levels.” In Procedural Content Generation in Games, edited by Noor Shaker, Julian Togelius, and Mark J. Nelson, 31–55. Computational Synthesis and Creative Systems. Cham: Springer International Publishing, 2016. https://doi.org/10.1007/978-3-319-42716-4_3.
 - Snodgrass, Sam, and Santiago Ontanon. “A Hierarchical Approach to Generating Maps Using Markov Chains.” Proceedings of the AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment 10, no. 1 (2014): 59–65.
 - Snodgrass, Sam, and Santiago Ontañón. “Learning to Generate Video Game Maps Using Markov Models.” IEEE Transactions on Computational Intelligence and AI in Games 9, no. 4 (December 2017): 410–22. https://doi.org/10.1109/TCIAIG.2016.2623560.
 - Summerville, Adam J, Morteza Behrooz, Michael Mateas, and Arnav Jhala. “The Learning of Zelda: Data-Driven Learning of Level Topology,” 2015, 5.
 - Summerville, Adam, and Michael Mateas. “Super Mario as a String: Platformer Level Generation Via LSTMs.” ArXiv:1603.00930 [Cs], March 8, 2016. http://arxiv.org/abs/1603.00930.
 - Summerville, Adam, Shweta Philip, and Michael Mateas. “MCMCTS PCG 4 SMB: Monte Carlo Tree Search to Guide Platformer Level Generation.” Proceedings of the AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment 11, no. 3 (2015): 68–74.
+- Valls-Vargas, Josep, Jichen Zhu, and Santiago Ontañón. “Graph Grammar-Based Controllable Generation of Puzzles for a Learning Game about Parallel Programming.” In Proceedings of the 12th International Conference on the Foundations of Digital Games, 1–10. FDG ’17. New York, NY, USA: Association for Computing Machinery, 2017. https://doi.org/10.1145/3102071.3102079.
+- Viana, Breno M. F., and Selan R. dos Santos. “Procedural Dungeon Generation: A Survey.” Journal on Interactive Systems 12, no. 1 (August 13, 2021): 83–101. https://doi.org/10.5753/jis.2021.999.
 - Volz, Vanessa, Jacob Schrum, Jialin Liu, Simon M. Lucas, Adam Smith, and Sebastian Risi. “Evolving Mario Levels in the Latent Space of a Deep Convolutional Generative Adversarial Network.” In Proceedings of the Genetic and Evolutionary Computation Conference, 221–28. GECCO ’18. New York, NY, USA: Association for Computing Machinery, 2018. https://doi.org/10.1145/3205455.3205517.
 
 ## Analyzing / Incorporating Semantic Meaning in Play
