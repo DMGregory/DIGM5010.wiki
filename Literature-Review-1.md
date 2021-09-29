@@ -2,7 +2,7 @@
 
 - **Procedural Content Generation (PCG) for Games**
 
-  The practice of creating or elaborating content for video games - such as equipment, levels, missions, characters, stories, etc. - through the use of algorithms. This can take place at runtime, such as in "Roguelike" games where new challenges are generated for players on every playthrough, or at edit time, where designers generate a corpus of content and select from it what to include in the game, or as a starting point that the designer then builds upon, or to fill in parts of the content, such as scattering vegetation and props around a manually-authored level.
+  The practice of **creating or elaborating content for video games **- such as equipment, levels, missions, characters, stories, etc. - through the use of **algorithms**. This can take place at runtime, such as in "Roguelike" games where new challenges are generated for players on every playthrough, or at edit time, where designers generate a corpus of content and select from it what to include in the game, or as a starting point that the designer then builds upon, or to fill in parts of the content, such as scattering vegetation and props around a manually-authored level.
 
 - **Mixed Initiative Interaction**
 
@@ -10,7 +10,7 @@
 
 - **Generative Graph Grammar**
 
-  A procedural generation technique that models the content to be generated as a collection of nodes connected by edges representing relationships (such as proximity or sequence). A designer authors rules that allow certain patterns of connected nodes to be replaced or elaborated with other patterns - such as describing how a high-level outline like "start -> overcome obstacle -> end" can be achieved through more concrete steps like "start -> defeat monster -> get key -> cross pit -> unlock door -> end". This approach was popularized for game PCG by [Joris Dormans's 2010 paper Adventures in Level Design](http://www.pcgworkshop.com/archive/dormans2010adventures.pdf).
+  A procedural generation technique that models the content to be generated as a collection of **nodes connected by edges** representing relationships (such as proximity or sequence). A designer authors **rewriting rules** that allow certain patterns of connected nodes to be replaced or elaborated with other patterns - such as describing how a **high-level outline** like "start -> overcome obstacle -> end" can be achieved through **more concrete steps** like "start -> defeat monster -> get key -> cross pit -> unlock door -> end". This approach was popularized for game PCG by [Joris Dormans's 2010 paper Adventures in Level Design](http://www.pcgworkshop.com/archive/dormans2010adventures.pdf).
 
 - **Wave Function Collapse (WFC)**
 
