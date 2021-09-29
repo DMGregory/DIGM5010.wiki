@@ -2,10 +2,16 @@
 
 - **Procedural Content Generation (PCG) for Games**
 
+  The practice of creating or elaborating content for video games - such as equipment, levels, missions, characters, stories, etc. - through the use of algorithms. This can take place at runtime, such as in "Roguelike" games where new challenges are generated for players on every playthrough, or at edit time, where designers generate a corpus of content and select from it what to include in the game, or as a starting point that the designer then builds upon, or to fill in parts of the content, such as scattering vegetation and props around a manually-authored level.
 
 - **Mixed Initiative Interaction**
 
   A paradigm of **human-computer interaction** and AI in which human users and computer algorithms **collaborate** to produce an output. Rather than humans initiating every action, the system can also take initiative, such as proposing options for the human users to choose between, or "replying" by completing or continuing the work initiated by the user. This sits between full manual creation where a human must author every aspect of the output, and full generativity where an AI produces a complete work without supervision/intervention - here the AI can act like a **peer or assistant**, **amplifying** what human users can accomplish alone.
+
+- **Generative Graph Grammars**
+
+  A procedural generation technique that models the content to be generated as a collection of nodes connected by edges representing relationships (such as proximity or sequence). A designer authors rules that allow certain patterns of connected nodes to be replaced or elaborated with other patterns - such as describing how a high-level outline like "start -> overcome obstacle -> end" can be achieved through more concrete steps like "start -> defeat monster -> get key -> cross pit -> unlock door -> end". This approach was popularized for game PCG by [Joris Dormans's 2010 paper Adventures in Level Design](http://www.pcgworkshop.com/archive/dormans2010adventures.pdf).
+
 
 - **Wave Function Collapse (WFC)**
 
@@ -38,6 +44,24 @@ I want to research ways this algorithm has been applied, modified, and hybridize
 - Sandhu, Arunpreet, Zeyuan Chen, and Joshua McCoy. “Enhancing Wave Function Collapse with Design-Level Constraints.” In Proceedings of the 14th International Conference on the Foundations of Digital Games, 1–9. San Luis Obispo California USA: ACM, 2019. https://doi.org/10.1145/3337722.3337752.
 - Scurti, Hugo, and Clark Verbrugge. “Generating Paths with WFC,” August 13, 2018. https://arxiv.org/abs/1808.04317v1.
 
+## Generating Larger-Scale Structure
+
+- Biggs, Michael, Ute Fischer, and Michael Nitsche. “Supporting Wayfinding through Patterns within Procedurally Generated Virtual Environments.” In Proceedings of the 2008 ACM SIGGRAPH Symposium on Video Games, 123–28. Sandbox ’08. New York, NY, USA: Association for Computing Machinery, 2008. https://doi.org/10.1145/1401843.1401866.
+- Dahlskog, Steve, and Julian Togelius. “Patterns as Objectives for Level Generation.” ACM Digital Library, 2013. http://urn.kb.se/resolve?urn=urn:nbn:se:mau:diva-16753.
+- Dormans, Joris. “Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games.” In Proceedings of the 2010 Workshop on Procedural Content Generation in Games, 1–8. PCGames ’10. New York, NY, USA: Association for Computing Machinery, 2010. https://doi.org/10.1145/1814256.1814257.
+- Giacomello, Edoardo, Pier Luca Lanzi, and Daniele Loiacono. “Searching the Latent Space of a Generative Adversarial Network to Generate DOOM Levels.” In 2019 IEEE Conference on Games (CoG), 1–8, 2019. https://doi.org/10.1109/CIG.2019.8848011.
+- Green, Michael Cerny, Ahmed Khalifa, Athoug Alsoughayer, Divyesh Surana, Antonios Liapis, and Julian Togelius. “Two-Step Constructive Approaches for Dungeon Generation,” June 11, 2019. https://arxiv.org/abs/1906.04660v1.
+- Guzdial, Matthew, and Mark Riedl. “Learning to Blend Computer Game Levels,” March 8, 2016. https://arxiv.org/abs/1603.02738v1.
+- Jain, Rishabh, Aaron Isaksen, Christoffer Holmga, and Julian Togelius. “Autoencoders for Level Generation, Repair, and Recognition,” 2016, 9.
+- Osborn, Joseph C., Brian Lambrigger, and Michael Mateas. “HyPED: Modeling and Analyzing Action Games as Hybrid Systems.” In Thirteenth Artificial Intelligence and Interactive Digital Entertainment Conference, 2017. https://www.aaai.org/ocs/index.php/AIIDE/AIIDE17/paper/view/15900.
+- Shaker, Noor, Antonios Liapis, Julian Togelius, Ricardo Lopes, and Rafael Bidarra. “Constructive Generation Methods for Dungeons and Levels.” In Procedural Content Generation in Games, edited by Noor Shaker, Julian Togelius, and Mark J. Nelson, 31–55. Computational Synthesis and Creative Systems. Cham: Springer International Publishing, 2016. https://doi.org/10.1007/978-3-319-42716-4_3.
+- Snodgrass, Sam, and Santiago Ontanon. “A Hierarchical Approach to Generating Maps Using Markov Chains.” Proceedings of the AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment 10, no. 1 (2014): 59–65.
+- Snodgrass, Sam, and Santiago Ontañón. “Learning to Generate Video Game Maps Using Markov Models.” IEEE Transactions on Computational Intelligence and AI in Games 9, no. 4 (December 2017): 410–22. https://doi.org/10.1109/TCIAIG.2016.2623560.
+- Summerville, Adam J, Morteza Behrooz, Michael Mateas, and Arnav Jhala. “The Learning of Zelda: Data-Driven Learning of Level Topology,” 2015, 5.
+- Summerville, Adam, and Michael Mateas. “Super Mario as a String: Platformer Level Generation Via LSTMs.” ArXiv:1603.00930 [Cs], March 8, 2016. http://arxiv.org/abs/1603.00930.
+- Summerville, Adam, Shweta Philip, and Michael Mateas. “MCMCTS PCG 4 SMB: Monte Carlo Tree Search to Guide Platformer Level Generation.” Proceedings of the AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment 11, no. 3 (2015): 68–74.
+- Volz, Vanessa, Jacob Schrum, Jialin Liu, Simon M. Lucas, Adam Smith, and Sebastian Risi. “Evolving Mario Levels in the Latent Space of a Deep Convolutional Generative Adversarial Network.” In Proceedings of the Genetic and Evolutionary Computation Conference, 221–28. GECCO ’18. New York, NY, USA: Association for Computing Machinery, 2018. https://doi.org/10.1145/3205455.3205517.
+
 ## Analyzing / Incorporating Semantic Meaning in Play
 
 - Cook, Michael. “Procedural Generation and Information Games.” In 2020 IEEE Conference on Games (CoG), 253–60, 2020. https://doi.org/10.1109/CoG47356.2020.9231726.
@@ -55,3 +79,19 @@ I want to research ways this algorithm has been applied, modified, and hybridize
 - Sacco, Owen, Antonios Liapis, and Georgios N. Yannakakis. “A Holistic Approach for Semantic-Based Game Generation.” In 2016 IEEE Conference on Computational Intelligence and Games (CIG), 1–8. Santorini, Greece: IEEE, 2016. https://doi.org/10.1109/CIG.2016.7860386.
 - Summerville, Adam, Chris Martens, Sarah Harmon, Michael Mateas, Joseph Osborn, Noah Wardrip-Fruin, and Arnav Jhala. “From Mechanics to Meaning.” IEEE Transactions on Games 11, no. 1 (March 2019): 69–78. https://doi.org/10.1109/TCIAIG.2017.2765599.
 - Summerville, Adam, Chris Martens, Ben Samuel, Joseph Osborn, Noah Wardrip-Fruin, and Michael Mateas. “Gemini: Bidirectional Generation and Analysis of Games via ASP.” Proceedings of the AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment 14, no. 1 (September 25, 2018): 123–29.
+
+## Generative Tools & Mixed Initiative Interaction
+
+- Butler, Eric, Adam M. Smith, Yun-En Liu, and Zoran Popovic. “A Mixed-Initiative Tool for Designing Level Progressions in Games.” In Proceedings of the 26th Annual ACM Symposium on User Interface Software and Technology, 377–86. St. Andrews Scotland, United Kingdom: ACM, 2013. https://doi.org/10.1145/2501988.2502011.
+- Colton, Simon. “Towards the Automatic Optimisation of Procedural Content Generators,” 2016. https://core.ac.uk/reader/83956140.
+- Compton, Kate, and Michael Mateas. “Casual Creators: 6th International Conference on Computational Creativity, ICCC 2015.” Edited by Hannu Toivonen, Simon Colton, Michael Cook, and Dan Ventura. Proceedings of the 6th International Conference on Computational Creativity, ICCC 2015, Proceedings of the 6th International Conference on Computational Creativity, ICCC 2015, 2015, 228–35.
+Davis, Nicholas Mark. “Human-Computer Co-Creativity: Blending Human and Computational Creativity,” January 2013, 4.
+- Compton, Kate. “So You Want to Build a Generator...” Tumblr. Kate Compton (blog), February 22, 2016. https://galaxykate0.tumblr.com/post/139774965871/so-you-want-to-build-a-generator.
+- Karth, Isaac, and Adam M. Smith. “Addressing the Fundamental Tension of PCGML with Discriminative Learning.” In Proceedings of the 14th International Conference on the Foundations of Digital Games, 1–9. San Luis Obispo California USA: ACM, 2019. https://doi.org/10.1145/3337722.3341845.
+- Kreminski, Max, Melanie Dickinson, Michael Mateas, and Noah Wardrip-Fruin. “Why Are We Like This?: The AI Architecture of a Co-Creative Storytelling Game.” In International Conference on the Foundations of Digital Games, 1–4. FDG ’20. New York, NY, USA: Association for Computing Machinery, 2020. https://doi.org/10.1145/3402942.3402953.
+- Liapis, Antonios. “Sentient Sketchbook : Computer-Assisted Game Level Authoring,” 2013, 8.
+- Osborn, Joseph C., Melanie Dickinson, Barrett Anderson, Adam Summerville, Jill Denner, David Torres, Noah Wardrip-Fruin, and Michael Mateas. “Is Your Game Generator Working? Evaluating Gemini, an Intentional Generator.” Proceedings of the AAAI Conference on Artificial Intelligence and Interactive Digital Entertainment 15, no. 1 (October 8, 2019): 59–65.
+- Powley, Edward J., Simon Colton, Swen Gaudl, Rob Saunders, and Mark J. Nelson. “Semi-Automated Level Design via Auto-Playtesting for Handheld Casual Game Creation.” In 2016 IEEE Conference on Computational Intelligence and Games (CIG), 1–8. Santorini, Greece: IEEE, 2016. https://doi.org/10.1109/CIG.2016.7860438.
+- Samuel, Ben, Michael Mateas, and Noah Wardrip-Fruin. “The Design of Writing Buddy: A Mixed-Initiative Approach Towards Computational Story Collaboration.” In Interactive Storytelling, edited by Frank Nack and Andrew S. Gordon, 388–96. Lecture Notes in Computer Science. Cham: Springer International Publishing, 2016. https://doi.org/10.1007/978-3-319-48279-8_34.
+- Smith, Gillian, Jim Whitehead, and Michael Mateas. “Tanagra: Reactive Planning and Constraint Solving for Mixed-Initiative Level Design.” IEEE Transactions on Computational Intelligence and AI in Games 3, no. 3 (September 2011): 201–15. https://doi.org/10.1109/TCIAIG.2011.2159716.
+- Summerville, Adam James, and Michael Mateas. “Mystical Tutor: A Magic: The Gathering Design Assistant via Denoising Sequence-to-Sequence Learning.” In Twelfth Artificial Intelligence and Interactive Digital Entertainment Conference, 2016. https://www.aaai.org/ocs/index.php/AIIDE/AIIDE16/paper/view/13980.
