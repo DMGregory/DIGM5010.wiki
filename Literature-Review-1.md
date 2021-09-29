@@ -8,7 +8,7 @@
 
   A paradigm of **human-computer interaction** and AI in which human users and computer algorithms **collaborate** to produce an output. Rather than humans initiating every action, the system can also take initiative, such as proposing options for the human users to choose between, or "replying" by completing or continuing the work initiated by the user. This sits between full manual creation where a human must author every aspect of the output, and full generativity where an AI produces a complete work without supervision/intervention - here the AI can act like a **peer or assistant**, **amplifying** what human users can accomplish alone.
 
-- **Generative Graph Grammars**
+- **Generative Graph Grammar**
 
   A procedural generation technique that models the content to be generated as a collection of nodes connected by edges representing relationships (such as proximity or sequence). A designer authors rules that allow certain patterns of connected nodes to be replaced or elaborated with other patterns - such as describing how a high-level outline like "start -> overcome obstacle -> end" can be achieved through more concrete steps like "start -> defeat monster -> get key -> cross pit -> unlock door -> end". This approach was popularized for game PCG by [Joris Dormans's 2010 paper Adventures in Level Design](http://www.pcgworkshop.com/archive/dormans2010adventures.pdf).
 
