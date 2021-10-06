@@ -54,7 +54,9 @@ I found that when draw at reduced scale with the default settings, the tiles wou
           map.fill(tile, x, y, x+width, y+height);
         }  
       },
-      { "Shape Count": 20}          // Parameters Object
+      { "Shape Count": 20}          // Parameters object
     )
 
 With that, I was able to add a `<select>` element that would choose between my array of different generators, and respond to its `onchange` event to re-generate the map, as well as to update the displayed UI elements to control the selected generator's parameters.
+
+[Try it here](https://codepen.io/DMGregory/pen/LYLKaRR).
