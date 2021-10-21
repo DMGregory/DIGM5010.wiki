@@ -106,7 +106,7 @@ Karth, Isaac, and Adam M. Smith. “WaveFunctionCollapse Is Constraint Solving i
 
  - Re-implements a WFC-like algorithm in an Answer Set Programming form to be solved with Clingo to **investigate effects of variations**.
 
-   - Find that** disabling the minimal entropy heuristic** does not increase the rate of conflicts: "This suggests that the **strength of WFC comes from constraint propagation** (removing bad choices from variable domains before they are considered for assignment) rather than the entropy heuristic." (p.8)
+   - Find that **disabling the minimal entropy heuristic** does not increase the rate of conflicts: "This suggests that the **strength of WFC comes from constraint propagation** (removing bad choices from variable domains before they are considered for assignment) rather than the entropy heuristic." (p.8)
 
      But randomly selecting the next site to assign does extremely poorly, so choosing sites adjacent to already-assigned sites appears to be important.
 
