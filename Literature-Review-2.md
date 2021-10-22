@@ -113,7 +113,8 @@ Karth, Isaac, and Adam M. Smith. “WaveFunctionCollapse Is Constraint Solving i
      The authors speculate this will be **necessary for maintaining gameplay semantics like reachability**.
 
  - *(Includes links to [general purpose Answer Set Programming solvers like Clingo](https://www.cs.uni-potsdam.de/~torsten/hybris.pdf) and [guides for building your own solvers](https://www.scholars.northwestern.edu/en/publications/rolling-your-own-finite-domain-constraint-solver-2) that may be useful as I implement my experiments.)*
-## Newgas: Tessera - A Practical System for Extended WaveFunctionCollapse
+
+## Newgas: Tessera - A Practical System [for WFC in Unity]
 
 Newgas, Adam. “Tessera: A Practical System for Extended WaveFunctionCollapse.” In The 16th International Conference on the Foundations of Digital Games (FDG) 2021, 1–7. Montreal QC Canada: ACM, 2021. https://doi.org/10.1145/3472538.3472605.
 
