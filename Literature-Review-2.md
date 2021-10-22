@@ -327,6 +327,59 @@ cannot be overridden by the system" (p.1) "It works *with* the iterative design 
 
 - *(Overall this model of mixed-initiative construction looks too complicated to reproduce or meaningfully iterate upon in one term, but I can take inspirations from the architecture and try to avoid the parts of the problem space that demand the full complexity shown here)*
 
+## Summerville: Super Mario as a String
+
+Summerville, Adam, and Michael Mateas. “Super Mario as a String: Platformer Level Generation Via LSTMs.” ArXiv:1603.00930 [Cs], March 8, 2016. http://arxiv.org/abs/1603.00930.
+
+- Presents the use of Long Short-Term Memory recurrent neural networks for generating platformer levels, trained on a corpus of Super Mario Brothers levels, comparing different data representations.
+
+  - Using &&machine learning** to address drawback of previous approaches to PCG, which "require the designer of the algorithm to specify either the
+**rules of the generation** or a **method for evaluating** the generated levels." *(One is time consuming and requires specialized knowledge outside level design, the latter is still only hazily-understood)*
+
+- Multiple past ML approaches treat a level as a series of characters, using **Markov chains** to learn transition probabilities. Good for **local coherence** but struggles with global coherence. Using longer histories explodes the combinatoric space, so learning is sparse and needs a huge corpus to fill in.
+
+   *(I note most examples look at the level artifact as the thing to learn - platforms, tiles, or vertical slices of tiles - rather than the player movement paths it affords. Is this a gap, or are these so equivalent that sticking to the level is simpler, or does the movement path present other problems? I think I want to experiment with this...)*
+
+     - Useful summary of the trade-offs in different formulations of the problem. Columns: good semantic sorting of sky tiles at the top, ground tiles at the bottom, but harder to generalize - set of possible columns much larger than set observed in corpus. Tile-to-Tile: generalizable, but needs help distinguishing semantics of low versus high tiles, such as learning different chains for different heights or using hierarchical Markov Chains.
+
+       These models don't guarantee playability - quotes 50% playability rate for one. *(Not bad if the generator/evaluator is fast - just run it a bunch of times!)* 
+
+       Notes use of **Monte Carlo Tree Search** to guide Markov Chain construction for playability. Pro: adds room for tuning parameters to control outcomes. Con: may bias generation away from representative examples of learned corpus.
+
+  - **Clustering** can identify common groupings of tiles and their relative placements - learns structure over longer ranges than Markov Chains. *(Need to check out Guzdial & Riedl on this, Londoño & Missura on graph grammars and semantic connections)*
+
+- **LTSMs** are neural networks with particular "cell" arrangements that can store and reproduce a signal value until signalled to "forget". The paper documents the 3-layer, 512-cell-wide architecture they used and the Torch7 training and Dropout anti-overfitting methods employed.
+
+  - Used encoding that distinguishes "?" blocks based on their contents, but does not distinguish most solid blocks. 
+
+    *(Curiously, they distinguish tiles like the column supporting a Bullet Bill Shooter - it seems like they could just treat this as "solid" and then "reskin" it in a post-process since it has such a predictable relationship to the Shooter tile above it, not something you really need a neural net to focus on. Does the presence of the column lower down have a big influence on tiles in its neighbourhood? Similarly for the left/right sides of pipes - I'd have thought the memory feature would be enough to only ever place two / an even number in a row, and a post process could unambiguously sort them into left and right sides. I should check Snodgrass & Ontañón 2014 to find out where this fails.)*
+
+- Evaluates the difference between 3 different implementation decisions, in all 8 possible combinations:
+
+  - **Order to evaluate** the level as a 1-dimensional string: read each column bottom-to-top, or snake down the 1st column, up the 2nd, down the 3rd...?
+
+    Scanning across would unnecessarily strain memory since levels are much wider than they are tall. Bottom-to-top helps propagate information from lower regions which are usually more dense with meaningful tiles in Mario corpus. Inserts special characters in the string to indicate column transitions. Snaking path doubles training set by alternating which direction the snake starts.
+
+    *(This surprised me! I thought that treating a level as 1D would necessitate sequencing it along the play path, and that important adjacencies would be lost if you ran up a column before returning to the platform tile immediately to the right. LTSM's ability to use memory for spatial reasoning is impressive!)*
+    
+  - Whether to include **depth of the column** within the level progress as an input, to try to capture ramping of intensity or other large-scale structure. Encoded as 1 extra special character every 5 columns.
+
+  - Whether to include **path information** - "In what we consider to be a novel contribution to the field of machine learned procedural level generation" *(I was wondering when this would come up!)* A* used to mark cells a simulated player plays through, considering multiple paths up to 10 tiles from optimal.
+
+    This choice had the greatest impact on performance (~2x) in correctly generalizing training data to predicting evaluation data. *(This bodes well for my thinking so far about potential generators centered around player path information - I should definitely explore more in this vein)*
+
+    Using snaking and column depth _worsened_ performance, _unless_ path information was _also_ present, in which case all three together had the best performance out of all 8 combinations. *(This is a good lesson to test combinations of changes in a generator - testing each change in isolation may prove misleading, and miss effective synergies between techniques)*
+
+- Uses a larger set of metrics for comparing similarity of output with the input corpus. In addition to _playability_, _linearity_, and _leniency_, the percentage of space taken up by _empty space_, _negative space_ (reachable empty space), _"interesting"_ tiles (not simply solid/empty), and the _optimal path_ are also considered, as well as the _number of jumps_ and how many of those are _"meaningful"_ (induced by an enemy/gap, not a step/power-up).
+
+   Using snaking, path and column depth information allowed generator to reach a 97% playability rate - substantially higher than previous ML solutions (66%) or even human authored systems from a 2011 competition (94%). Generators also successfully learned to output exactly 16-tile columns without fail.
+
+  "until we are able to train a system to **analyze a level for how good it is or how fun it is **(which seems a lofty AI-complete goal), such metric-based evaluation must be supplemented with an **informal analysis of example** generated levels to verify that the metrics actually correspond to human perceptions of high-quality levels" (p.8)
+
+  *(Subjectively, the generator does a good job of capturing a sense of "motifs" - areas with a lot of tubes, or stair structures, or jumps between aerial platforms. But does do some bizarre things like overhanging stairs over pits or burying enemies in pot holes)*
+
+  *(Data tables and visualizations here give some solid examples for ways I can evaluate and present findings about my own generator experiments)*
+
 
 
 # Evaluation
