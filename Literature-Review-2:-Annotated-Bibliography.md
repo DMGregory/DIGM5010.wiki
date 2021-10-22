@@ -1,6 +1,6 @@
 # Wave Function Collapse
 
-## Tile-Based Map Generation using Wave Function Collapse in 'Caves of Qud'
+## Bucklew: Tile-Based Map Generation using Wave Function Collapse in 'Caves of Qud'
 
 Bucklew, Brian. "Math for Game Developers: Tile-Based Map Generation using Wave Function Collapse in 'Caves of Qud.'" Presentation at The Game Developers Conference (GDC), San Francisco, California, USA: March 18-22, 2019. [https://www.gdcvault.com/play/1025913/Math-for-Game-Developers-Tile](https://www.gdcvault.com/play/1025913/Math-for-Game-Developers-Tile)
 
@@ -54,7 +54,7 @@ Bucklew, Brian. "Math for Game Developers: Tile-Based Map Generation using Wave 
 
 - *(Seems to show WFC is strong when you don't care that much about the particulars, but just want a certain overall character/texture. Problems arise when trying to impose logical / gameplay requirements - this could be a gap to address, maybe by building on the multi-stage techniques outlined in the talk)*
 
-## WaveFunctionCollapse Is Constraint Solving in the Wild   
+## Karth: WaveFunctionCollapse Is Constraint Solving in the Wild   
 
 Karth, Isaac, and Adam M. Smith. “WaveFunctionCollapse Is Constraint Solving in the Wild.” In Proceedings of the 12th International Conference on the Foundations of Digital Games, 1–10. Hyannis Massachusetts: ACM, 2017. [https://adamsmith.as/papers/wfc_is_constraint_solving_in_the_wild.pdf](https://adamsmith.as/papers/wfc_is_constraint_solving_in_the_wild.pdf).
 
@@ -117,3 +117,58 @@ Karth, Isaac, and Adam M. Smith. “WaveFunctionCollapse Is Constraint Solving i
  - *(Includes links to [general purpose Answer Set Programming solvers like Clingo](https://www.cs.uni-potsdam.de/~torsten/hybris.pdf) and [guides for building your own solvers](https://www.scholars.northwestern.edu/en/publications/rolling-your-own-finite-domain-constraint-solver-2) that may be useful as I implement my experiments.)*
 
 
+# Generating Meaningful Gameplay
+
+## Dormans: Adventures in Level Design
+
+Dormans, Joris. “Adventures in Level Design: Generating Missions and Spaces for Action Adventure Games.” In Proceedings of the 2010 Workshop on Procedural Content Generation in Games - PCGames ’10, 1–8. Monterey, California: ACM Press, 2010. https://doi.org/10.1145/1814256.1814257.
+
+- Argues that Role-Playing Games in the Rogue vein depend largely on character-building as their central gameplay element, so procedural techniques with proven track records in that genre can get away with lower "level design quality". *(Not sure I'd endorse the author's value judgement here, but I definitely grant it's a different problem space optimizing for different outcomes!)*
+
+  - In contrast, action games including Platformers and Action-Adventure genre "rely on level design principles that result in **enjoyable exploration**, **flow** and **narrative structure** too. As it turns out, these principles are difficult to implement with the algorithms commonly encountered in roguelike games." (p.1)
+
+  - Attributes this to differences of scale: decisions about digging a tunnel left/right or placing a tree are more micro, while judgements of flow or story are more macro.
+
+    *(I'm sensing a theme in these papers of hybridizing high-level planning algorithms with a second phase of lower-level detailing to try to capture the two ends of the spectrum. I should experiment with different pairings of high- and low-level strategies)*
+
+- Proposes a two-part method for generating Action-Adventure levels based on generative grammars.
+
+  - First, the **mission** (sequence of tasks to complete) is generated, using a **generative graph grammar**.
+
+    - Each node in the graph is a task the player must perform (if it's a terminal symbol in the grammar) or high-level description of a group of tasks to be unpacked (for non-terminal symbols). Each **directed edge is a dependency** - either a task that must be completed before another (like getting a key before opening a lock) or that must also occur at an immediately adjacent location (like a prize room immediately following a boss fight).
+
+      This knowledge representation allows it to express missions with **logical structure**, and **non-linearity** where tasks in parallel branches can be completed in any order
+
+      *(Mark Brown's [Game Maker's Toolkit: Boss Keys](https://www.youtube.com/playlist?list=PLc38fcMFcV_ul4D6OChdWhsNsYY3NA5B2) series included graphs like these for many Zelda dungeons - that could be a good **corpus** to draw from for inspiration/training material! Surely someone's already done that - I'll need to search for other papers in that vein.)*
+
+    - Algorithm operates by taking an **designer-specified** initial graph of labelled nodes and edges, and pseudo-randomly matching it against a designer-specified collection of rules that replace the matched nodes/edges with new ones, until the result has been reduced to terminal nodes with no further matches.
+
+    - By carefully choosing the right "alphabet" of node labels, starting graph, and replacement rules, a designer can encode proven mission design patterns into the system.
+
+      Gives examples of "Kihon, Kihon-Kata, Kata, Kumite" teaching strategy employed in many Nintendo games, or Hollywood-style 3-act structure/hero's journey and how they can be encoded in such a system. *(I can use these patterns in generators I build 😊)*
+
+      *(Emphasis on "**encoding**" - the resulting rules are dense in cryptic meaning. It takes careful study to work out what each rule means, and extrapolate how it will affect the generated missions. It's not obvious where to begin in building such a rule set to achieve high-level game design goals. This may be a gap: **how can this tool be made approachable** to creators who at least initially lack such deep procedural literacy?)*
+
+    - Acknowledges "Drafting such a grammar would by no means be an easy task," and speculates about growing grammars using evolutionary algorithms. *(To do: check who's tried this as a follow-up - is there more investigation to do in this direction?)*
+
+   - Secondly, the **space** of the level is generated to accommodate the mission, using a **shape grammar**.
+
+     - Each symbol in the grammar is one or a collection of labelled and oriented polygon edges. Replacement rules substitute an edge with a new adjacent polygon or elaboration of the perimeter of the existing polygon.
+
+     - In this application, these polygons can be prefab rooms / components containing exploration and traversal challenges, or spawn points for enemies and items.
+
+     - Each terminal symbol in the mission graph corresponds to a replacement rule for the shape grammar.
+
+     - The algorithm **walks the mission in dependency order**, and for each mission task runs a corresponding replacement rule on the developing shape, storing a reference to the new addition's corresponding mission node.
+
+ - Describes elaborations to improve and control the outputs:
+
+   - Influencing rule selection probabilities to create **"progressive difficulty"** or **shift between different "registers"** as the space grows.
+ 
+   - Detecting and connecting adjacent parts of the shape to **create loops**, so the levels are not always tree-shaped.
+ 
+   - Adding **arbitrary commands** to execute before and after a rule to modify these properties or control connections to prevent short-circuiting the intended mission sequence.
+
+- Speculates about doing some generation on the fly **in response to play outcomes**, to balance the set of challenges presented to the player for variety, or to respond to estimates of the player's skill and preferences.
+
+   "A feedback loop between the actual performance the player and the generation of the game offers are many opportunities." (p.7) *(Interesting gap to experiment with?)*
