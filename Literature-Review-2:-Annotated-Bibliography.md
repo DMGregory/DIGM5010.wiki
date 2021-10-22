@@ -232,7 +232,7 @@ cannot be overridden by the system" (p.1) "It works *with* the iterative design 
 
     - Iteratively relaxes/ignores solved constraints when old solution no longer works, to try bigger and bigger changes until it can restore playability.
 
-- Proposes metrics for evaluating platformer: *linearity** (how closely platform centers match a straight line in linear regression), and **leniency** (weighted sum of actions demanded by each beat).
+- Proposes metrics for evaluating platformer: **linearity** (how closely platform centers match a straight line in linear regression), and **leniency** (weighted sum of actions demanded by each beat).
 
 - *(Rich in citations to other papers, including **adaptive/reactive** generation during play [18]-[21], and examples of other released generators - lots to follow up on!)*
 
