@@ -384,16 +384,40 @@ Summerville, Adam, and Michael Mateas. “Super Mario as a String: Platformer Le
 
 # Evaluation
 
+I'd initially thought of side-scroller/platformer generation as a kind of "solved problem" that might not have room for me to do new interesting things, so I focused most of my initial reading list toward top-down or 3D environments and other spaces I perceived as more rich/complex. But as I got deeper into the reading I can see there are still unsolved problems here and techniques that might not have been explored, so I want to pursue that more deeply.
+
 ## Gaps
 
-- There's a tension between micro-scale generation that produces local variety that's homogenous in the big picture, and macro-scale generation that can produce a meaningful big picture that's lacking in specifics.
+- General PCG / WFC
 
-  - The micro can be trained in an example-based way using algorithms like WFC, but needs help meeting gameplay goals we care about like navigability.
+   - There's a tension between micro-scale generation that produces local variety that's homogenous in the big picture, and macro-scale generation that can produce a meaningful big picture that's lacking in specifics.
 
-    -> *Are there ways to power up a micro-level generator to do better at supporting medium-scale gameplay features?*
+     - The micro can be trained in an example-based way using algorithms like WFC, but needs help meeting gameplay goals we care about like navigability.
 
-  - The macro can be authored with models like grammars or reactive planning behaviours, but the authoring process is laborious and difficult or requires specialized knowledge unfamiliar to game & level designers. 
+       -> *Are there ways to power up a micro-level generator to do better at supporting medium-scale gameplay features?*
 
-    -> *Are there ways to help designers express high-level goals or train good models indirectly?*
+       -> *Are there more natural/direct ways for designers to shape and influence the generator than creating lots of example content?*
 
-- Rule-based systems tend to have perceived regularity. Are there ways to deliberately surprise the player by occasionally bending/breaking some rules?
+     - The macro can be authored with models like grammars or reactive planning behaviours, but the authoring process is laborious and difficult or requires specialized knowledge unfamiliar to game & level designers. 
+
+       -> *Are there ways to help designers express high-level goals or train good models indirectly?*
+
+   - Rule-based systems tend to have perceived regularity.
+
+       -> *Are there ways to deliberately surprise the player by occasionally bending/breaking some rules?*
+
+- Platformers
+
+   - Within platformer generation, many of the techniques I've found focus on strict left-to-right progression, with limited support for multiple (or secret) paths, or right-to-left detours.
+
+      -> *Can I extend this work to delve deeper into the multi-directional or non-linear flows of eg. Sonic levels?*
+
+   - Most platformer generators I've studied so far are fully unsupervised, and controlled only through a learned corpus or painstakingly authored abstract rules. The main mixed-initiative approach I've found (Tanagra) has high complexity and constraints on how the designer and algorithm interact.
+
+      -> *Can I find a simpler model for modifying a generated level and collaborating with the algorithm?*
+
+## Next Steps
+
+I want to build on my work from [[Week 4 Dr. Cook's Generators]] to test some early ideas about using player paths as the basis for generation. This could dovetail with our work in Week 5 on Markov Chains. I'd like to try generating one or more play paths using a simple Markov model and then generating level geometry to support that path, to see if this direction could have legs to stand on.
+
+From there, I can investigate improved ways to learn/generate/control the initial play paths, improved ways to generate fitting geometry, and ways that a user could locally modify the play paths while maintaining a playable level.
