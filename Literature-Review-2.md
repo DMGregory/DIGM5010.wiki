@@ -36,7 +36,7 @@ Bucklew, Brian. "Math for Game Developers: Tile-Based Map Generation using Wave 
 
   - **Overfitting** - with too much detail/too many labels/colours, the algorithm tends to reproduce copies of the input image with minor or no variations.
 
-    (From Q&A) Could compensate with larger training image with more variety, but at cost in difficulty of authoring and runtime performance. *(Could this be compensated with an extension of segmentation strategy, using WFC to lay down a medium-scale segmentation, then a second pass to determine the final labels within that?)*
+    (From Q&A) Could compensate with larger training image with more variety, but at cost in difficulty of authoring and runtime performance. *(Could this be compensated with an extension of segmentation strategy, using WFC to lay down a medium-scale segmentation, then a second pass to determine the final labels within that?)* *(Update: yes. Tessera paper below demonstrates this with an example of medium-scale generator creating the street grid for a city, smaller-scale generator filling in buildings in each block)*
 
     Solved with **post-process**. Simple WFC input generates overall architecture, lacking detail or logical connections. Then a connected component search identifies isolated islands, and **A\* is used to plan paths** between islands, cutting doors and corridors as needed to make the map **navigable**.
 
@@ -113,6 +113,57 @@ Karth, Isaac, and Adam M. Smith. “WaveFunctionCollapse Is Constraint Solving i
      The authors speculate this will be **necessary for maintaining gameplay semantics like reachability**.
 
  - *(Includes links to [general purpose Answer Set Programming solvers like Clingo](https://www.cs.uni-potsdam.de/~torsten/hybris.pdf) and [guides for building your own solvers](https://www.scholars.northwestern.edu/en/publications/rolling-your-own-finite-domain-constraint-solver-2) that may be useful as I implement my experiments.)*
+## Newgas: Tessera - A Practical System for Extended WaveFunctionCollapse
+
+Newgas, Adam. “Tessera: A Practical System for Extended WaveFunctionCollapse.” In The 16th International Conference on the Foundations of Digital Games (FDG) 2021, 1–7. Montreal QC Canada: ACM, 2021. https://doi.org/10.1145/3472538.3472605.
+
+- Presents "Tessera", a commercial plug-in for the Unity game engine that makes it easier to use WFC for common game development needs.
+
+  - Built on top of [DeBroglie, an open-source C# library implementing WFC](https://github.com/BorisTheBrave/DeBroglie) with updates to use the [Arc Consistency 4 algorithm](https://www.boristhebrave.com/2021/08/30/arc-consistency-explained/), including support for **backtracking** and **user-defined constraints**. *(If I use an off-the-shelf WFC implementation, I should try this one or others that make these improvements)*
+
+- Defines **search-based PCG**: "a large space of possible outputs is filtered by criteria specifying what is desirable." and WFC as "The key idea is an extension of standard constraint solvers with a "minimal entropy heuristic" that randomly directs the solver’s search in a way that follows a user-specified frequency distribution without compromising the efficiency of the search procedure." (p.1)
+
+  *(Interesting that this seems to credit the minimal entropy heuristic as key to WFC's innovation over standard constraint solving/propagation, while Karth's experiements suggest any heuristic that tends to collapse adjacent tiles does OK, and credits its constraint propagation scheme.)*
+
+   "WFC quickly met with a lot of interest, due to being simple to implement and **understand** while producing high **quality results without a complex set of configuration**." (p.1) "WFC occupies a "sweet spot" in that it is powerful enough to produce a wide range of effects, but simple enough that it is comprehensible to users, and doesn’t require using a constraint programming language to control." (p.6)
+
+- Identifies shortcomings that resonate with the other sources I've read:
+
+  - **Local similarity** - looking only at nearby tiles creates "a **homogenous** look that is suitable for textures, but looks bland and **uninteresting when applied to level design**." (p.2)
+
+  - **Inconvenience of sample-based input** - in contrast to Bucklew's enthusiasm, Newgas finds this is mainly good for prototyping. Increasing complexity demands exponentially more sample material to cover desired combinations.
+
+    Also notes difficulty of authoring the XML configuration file format the original WFC implementation uses for specifying tile adjacencies, and how most tools/developments have discarded this format.
+
+  - **Difficulty of control** - few parameters makes it easy to get WFC up and running, but gives you few options to tailor it to specific game/level needs, or integrate it with content from a different source.
+
+    *(It does briefly mention a clever form of control employed by Oskar Stålberg's Bad North: selecting a subset of tiles to use for each island to give a sense of visual consistency. This reminds me of Dormans's suggestion of selecting between "registers" of shape grammar symbols)*
+
+  - **Weakness of original propagator** - slower and less reliable than modern solvers. Addressed by switching to Arc Consistency 4.
+
+- Benefits introduces by Tessera:
+
+   - Integrated into a common game development engine with a friendly interface, less complex to use that raw DeBroglie library. Tool is "opinionated" - supports only tile mode of WFC, in a specific data model. *(I'm seeing a theme where narrowing the domain of a tool makes it easier to use within that domain)*.
+
+   - **Backtracking** when contradictions are encountered, rather than restarting from scratch.
+
+   - Allowable **tile adjacencies** are specified by **painting coloured labels** onto grids on the edges of tiles. Users can configure which colours can pair with which other colours to implicitly define many-to-many relationships. Labels can be painted either symmetrically or asymmetrically to automatically handle matching rules for rotated/mirrored tiles. This scales better to large tilesets.
+
+    Chosen 3x3 label grid is a superset of labels needed for common tiling systems including Wang Tiles, Marching Cubes, and "The Blob", so workflows/tilesets following any of those conventions are supported.
+
+  - Supports **pre-placed tiles** and **zones constraining the selection** of tiles within their bounds. This lets the generator inter-operate with multi-stage generation (say a first pass that places key tiles or constraint zones, and a second pass that fills the details).
+
+  - Supports making **modules that are larger than a single tile**/feature slot. Internally these are divided into component tiles with constraints that ensure they only ever occur as a matched set, never alone.
+
+  - Supports **arbitrary grids of quads or triangles**, including curved meshes.
+
+  - Supports **constraints** to ensure "path" tiles form a single connected component, have no loops or have no non-looped sections, and a "parity" constraint to help detect contradictions in paths earlier to speed up backtracking. These use Tarjan's algorithm *(In case I want to use these tricks in my own solver 😁)*
+
+  - **Assists debugging**: "A common problem with constraint-based generation is when the generation fails, there is **no clear explanation** for what caused the issue." (p.6). Tessera logs the location of the contradiction, and can generate a "minimized set of tiles that cause the issue to occur" to help guide problem-solving. Backtracking can also help visualize the problem and how the algorithm is getting snared.
+
+- *(Main takeaway here is that user-friendliness of a generator is key, and this example gives a lot of cues for what kinds of workflow supports solve problems that matter to game developers, which I can use to aid the design of my own generators. If I work in Unity, it may well be worth purchasing this asset to build on top of, rather than reinventing the wheel.)*
+
+  Concedes "**Controllability remains an issue**, even with Tessera’s modifications, and we hope future research will streamline the experience for users even further." (p.6) *(Gap: what new forms of control could help designers work with this kind of tool?)*
 
 
 # Generating / Maintaining Gameplay Semantics
