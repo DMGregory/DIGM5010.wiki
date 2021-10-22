@@ -69,7 +69,7 @@ Karth, Isaac, and Adam M. Smith. “WaveFunctionCollapse Is Constraint Solving i
 
   - “artifacts are characterized in terms of their local patterns on a regular grid” (p.2) / "unique local patterns in the input" (p.3)
 
-    *(Is regularity necessary? [Oskar Stålbergs's work](https://twitter.com/OskSta/status/1151137783785771008) demonstrates [bending regularity](https://twitter.com/OskSta/status/1448039167057879048), but could we break it to handle completely arbitrary graphs?)*
+    *(Is regularity necessary? [Oskar Stålbergs's work](https://twitter.com/OskSta/status/1151137783785771008) demonstrates [bending regularity in a grid](https://twitter.com/OskSta/status/1448039167057879048), but could we break it to handle completely arbitrary graphs?)* *(Update: [yes, this gap has been addressed](https://www.jstage.jst.go.jp/article/transinf/E103.D/8/E103.D_2019EDP7295/_pdf))*
 
   - "The goal of an algorithm for solving CSPs (a solver) is to find a total assignment (an assignment for every variable) such that no constraints are violated" (p.3)
 
