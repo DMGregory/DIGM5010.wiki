@@ -4,9 +4,7 @@
 
 Bucklew, Brian. "Math for Game Developers: Tile-Based Map Generation using Wave Function Collapse in 'Caves of Qud.'" Presentation at The Game Developers Conference (GDC), San Francisco, California, USA: March 18-22, 2019. [https://www.gdcvault.com/play/1025913/Math-for-Game-Developers-Tile](https://www.gdcvault.com/play/1025913/Math-for-Game-Developers-Tile)
 
-- Presenter: developer at Freehold Games, experience in developing roguelike games, collaborated on articles for Procedural Generation in Game Design, Procedural Storytelling in Game Design.
-
-  - Caves of Qud: first commercial use of Wave Function Collapse.
+- Presenter: developer at Freehold Games, experience in developing roguelike games, collaborated on articles for Procedural Generation in Game Design, Procedural Storytelling in Game Design. Worked on Caves of Qud: first commercial use of Wave Function Collapse.
 
 - Emphasizes benefit of getting many distinct types of maps using one primary algorithm with different data, rather than bespoke algorithms for every case.
 
@@ -117,7 +115,46 @@ Karth, Isaac, and Adam M. Smith. “WaveFunctionCollapse Is Constraint Solving i
  - *(Includes links to [general purpose Answer Set Programming solvers like Clingo](https://www.cs.uni-potsdam.de/~torsten/hybris.pdf) and [guides for building your own solvers](https://www.scholars.northwestern.edu/en/publications/rolling-your-own-finite-domain-constraint-solver-2) that may be useful as I implement my experiments.)*
 
 
-# Generating Meaningful Gameplay
+# Generating / Maintaining Gameplay Semantics
+
+
+## Compton: Procedural Level Design for Platform Games
+
+Compton, Kate, and Michael Mateas. “Procedural Level Design for Platform Games.” In Proceedings of the Second Artificial Intelligence and Interactive Digital Entertainment Conference, 109–111. Marina del Rey, California, 2006.
+
+- In agreement with Dormans's later paper, authors find "Rogue-like level generation can make heavy use of **relatively unconstrained, random** decisions. The playability of the level is ensured by the **constraints implicit** in the human-designed **atomic units** employed by the generator (e.g. rooms, hallway connectors, terrain tiles)" (p.1)
+
+  By contrast, platformers are much more challenging space to generate: very small changes can make a level impossible.
+
+  "...the playability of a platformer level is strongly determined by the relationships _between_ units, requiring that these **relationships be **
+**explicitly modeled and manipulated** during level generation." (p.1)
+
+- Like Tanagra paper that references this one, highlights importance of rhythmic actions in achieving flow state. Also notes that **rhythm can assist player** in executing their moves: in a rhythmic sequence, time and space align and players can time their jumps to the "beat".
+
+   Includes _hierarchical_ notion of rhythm: both a pattern of repetition of beats, and a pattern of repetition of _patterns_.
+
+- Presents 4-layer ontology for structuring platformer levels:
+
+  - **Component** - a piece of level geometry, like a platform, or a spike trap, parametrized by dimensions and "tweaking" values.
+
+  - **Pattern** - a sequence of components. Can be a **basic pattern** which is one component alone or repeated identically; a **complex pattern** where the repeated element changes its parameters, such as rising steps or gaps of increasing size; a **compound pattern** that alternates between two different basic patterns; or a **composite pattern** where two patterns together require solving them as a unit, like a timed hazard adjacent to a gap.
+
+   *(Paper is light on detail here - are these patterns pulled from a designer-specified library, or emergent? How does the system recognize whether two components it chose as "basic patterns" actually constitute a "composite pattern" or unsolvable situation when placed consecutively?)*
+
+   *(The conception of multiple pieces forming a composite challenge reminds me of [Rational Game Design](https://www.gamedeveloper.com/design/rational-design-the-core-of-i-rayman-origins-i-) method used at Ubisoft, where game elements are considered in terms of the skills they challenge - a wide gap is a "measurement" challenge and a timed hazard is a "timing" challenge" - and those challenges are varied and combined to create satisfying progression. Could a generator be RGD-aware and use this to make more intentional challenge designs?)*
+
+  - **Cells** a linear sequence built from patterns, and...
+
+  - **Cell Structures** graphs of non-linear or larger-scale relationships between cells, like branching and re-combining, or "Portals" *(like Mario warp pipes?)* joining separated cells.
+
+ - *(Again the paper is light on details, and I'll be looking for follow-up that explores this in more depth. The Cell Structures concept seems like a powerful way to introduce larger-scale and non-linear organization into the level, that's lacking in other platformer generators I've seen, even later work on Tanagra. I think I can use that in a similar way to how Dormans explains using generative graph grammars in the paper below)*
+
+ - Uses a physics model to **estimate the difficulty** of each platforming segment, by computing the **window of starting positions** for a jump that will successfully land on the next platform.
+
+   Generates patterns using random values, evaluates difficulty, then uses a **hill-climbing algorithm** to modify chosen values to approach target difficulty.
+
+   - Proposes using this generator adaptively in response to player progress and success/failure rate, tuning the target difficulty to maintain flow.
+
 
 ## Dormans: Adventures in Level Design
 
