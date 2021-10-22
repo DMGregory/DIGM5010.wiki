@@ -183,24 +183,24 @@ Smith, Gillian, Jim Whitehead, and Michael Mateas. “Tanagra: Reactive Planning
 
 - Design considerations for **Mixed Initiative**:
 
- - Tanagra's philosophy "capitalizes on the **strengths of both** human and computer designers. Tanagra’s underlying level generator is capable of producing many different **variations** on a level **more rapidly** than human designers, whose strengths instead lie in **creativity** and the ability to **judge the quality** of the generated content. The generator is able to **guarantee that all the levels it creates are playable**, thus refocusing early playtesting effort from checking that all sections of the level are reachable to exploring how to create fun levels." (p.1)
+  - Tanagra's philosophy "capitalizes on the **strengths of both** human and computer designers. Tanagra’s underlying level generator is capable of producing many different **variations** on a level **more rapidly** than human designers, whose strengths instead lie in **creativity** and the ability to **judge the quality** of the generated content. The generator is able to **guarantee that all the levels it creates are playable**, thus refocusing early playtesting effort from checking that all sections of the level are reachable to exploring how to create fun levels." (p.1)
 
- - "We have been careful to ensure that Tanagra **does not push its own agenda** on the designer by protecting decisions made by the human so that they
+  - "We have been careful to ensure that Tanagra **does not push its own agenda** on the designer by protecting decisions made by the human so that they
 cannot be overridden by the system" (p.1) "It works *with* the iterative design process by **supporting new decision**s from the designer **at any time** during creation, and rapidly regenerating sections of a level as needed." (p.2)
 
-   - Flags unsolvable content with a red background, but does not remove it automatically, so user remains in driver's seat. (p.11)
+    - Flags unsolvable content with a red background, but does not remove it automatically, so user remains in driver's seat. (p.11)
 
- - Conventional PCG generator-authoring/tuning process "**unintuitive and time consuming**, with small shifts in parameters leading to radical changes in the produced content. In contrast, Tanagra provides **more direct control**..." (p.2)
+  - Conventional PCG generator-authoring/tuning process "**unintuitive and time consuming**, with small shifts in parameters leading to radical changes in the produced content. In contrast, Tanagra provides **more direct control**..." (p.2)
 
-   - User can draw new content, move content vertically, pin content to mark it to remain unchanged. Remainder of level morphs to adapt, while changing as little as possible.
+    - User can draw new content, move content vertically, pin content to mark it to remain unchanged. Remainder of level morphs to adapt, while changing as little as possible.
 
- - Also enables "novel editing operations" - like controlling the pacing of the level, rather than influencing this only indirectly through placing individual platforms.
+  - Also enables "novel editing operations" - like controlling the pacing of the level, rather than influencing this only indirectly through placing individual platforms.
 
-   - User can change the gameplay duration of a section, subdivide a section into multiple play actions, or remove a gameplay action from the timeline.
+    - User can change the gameplay duration of a section, subdivide a section into multiple play actions, or remove a gameplay action from the timeline.
 
-   - User can request a full regeneration of the level to see a new way of solving the same constraints.
+    - User can request a full regeneration of the level to see a new way of solving the same constraints.
 
- - Heavily search-based approaches / evolutionary algorithms "too slow for a real-time tool". (p.2) Tile-based representation helps reduce search space (p.4)
+  - Heavily search-based approaches / evolutionary algorithms "too slow for a real-time tool". (p.2) Tile-based representation helps reduce search space (p.4)
 
 - Uses **rhythm as knowledge representation**: "each beat in the rhythm corresponds to a **single action taken by the player**. This rhythm-based representation is based on the observation that there is a rhythm and pacing of distinct player actions in many kinds of 2-D platformer" (citing [Procedural Level Design for Platform Games](https://www.aaai.org/Papers/AIIDE/2006/AIIDE06-022.pdf) and [A Framework for Analysis of 2D Platformer Levels](http://jcsites.juniata.edu/faculty/kruse/SeminarResearch/nps608.pdf) - *adding those to my list!*)
 
