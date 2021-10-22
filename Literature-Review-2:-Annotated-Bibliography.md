@@ -1,6 +1,6 @@
 # Wave Function Collapse
 
-## Bucklew: Tile-Based Map Generation using Wave Function Collapse in 'Caves of Qud'
+## Bucklew: Wave Function Collapse in 'Caves of Qud'
 
 Bucklew, Brian. "Math for Game Developers: Tile-Based Map Generation using Wave Function Collapse in 'Caves of Qud.'" Presentation at The Game Developers Conference (GDC), San Francisco, California, USA: March 18-22, 2019. [https://www.gdcvault.com/play/1025913/Math-for-Game-Developers-Tile](https://www.gdcvault.com/play/1025913/Math-for-Game-Developers-Tile)
 
