@@ -172,3 +172,17 @@ Dormans, Joris. “Adventures in Level Design: Generating Missions and Spaces fo
 - Speculates about doing some generation on the fly **in response to play outcomes**, to balance the set of challenges presented to the player for variety, or to respond to estimates of the player's skill and preferences.
 
    "A feedback loop between the actual performance the player and the generation of the game offers are many opportunities." (p.7) *(Interesting gap to experiment with?)*
+
+# Evaluation
+
+## Gaps
+
+- There's a tension between micro-scale generation that produces local variety that's homogenous in the big picture, and macro-scale generation that can produce a meaningful big picture that's lacking in specifics.
+
+  - The micro can be trained in an example-based way using algorithms like WFC, but needs help meeting gameplay goals we care about like navigability.
+
+    -> *Are there ways to power up a micro-level generator to do better at supporting medium-scale gameplay features?*
+
+  - The macro can be authored with models like grammars, but the authoring process is laborious and difficult. Mistakes lead to uninteresting/repetitive content.
+
+    -> *Are there ways to help designers express high-level goals or train good models indirectly?*
