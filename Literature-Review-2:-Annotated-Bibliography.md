@@ -40,7 +40,7 @@ Bucklew, Brian. "Math for Game Developers: Tile-Based Map Generation using Wave 
 
     (From Q&A) Could compensate with larger training image with more variety, but at cost in difficulty of authoring and runtime performance. *(Could this be compensated with an extension of segmentation strategy, using WFC to lay down a medium-scale segmentation, then a second pass to determine the final labels within that?)*
 
-    Solved with **post-process**. Simple WFC input generates overall architecture, lacking detail or logical connections. Then a connected component search identifies isolated islands, and **A* is used to plan paths** between islands, cutting doors and corridors as needed to make the map **navigable**.
+    Solved with **post-process**. Simple WFC input generates overall architecture, lacking detail or logical connections. Then a connected component search identifies isolated islands, and **A\* is used to plan paths** between islands, cutting doors and corridors as needed to make the map **navigable**.
 
    Other post-processes included flood-filling from the exterior to turn a set of walls into excavated tunnels or a half-buried ruin.
 
@@ -183,6 +183,8 @@ Dormans, Joris. “Adventures in Level Design: Generating Missions and Spaces fo
 
     -> *Are there ways to power up a micro-level generator to do better at supporting medium-scale gameplay features?*
 
-  - The macro can be authored with models like grammars, but the authoring process is laborious and difficult. Mistakes lead to uninteresting/repetitive content.
+  - The macro can be authored with models like grammars, but the authoring process is laborious and difficult. 
 
     -> *Are there ways to help designers express high-level goals or train good models indirectly?*
+
+- Rule-based systems tend to have perceived regularity. Are there ways to deliberately surprise the player by occasionally bending/breaking some rules?
