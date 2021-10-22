@@ -7,3 +7,5 @@
 # Research Project
 
 - [[Literature Review 1]] - identifying a topic area of interest and listing academic papers that may have valuable insights.
+
+- [[Literature Review 2]] - annotated bibliography detailing interesting take-aways from selected sources.
