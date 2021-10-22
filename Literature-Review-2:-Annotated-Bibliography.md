@@ -54,7 +54,7 @@ Bucklew, Brian. "Math for Game Developers: Tile-Based Map Generation using Wave 
 
 - *(Seems to show WFC is strong when you don't care that much about the particulars, but just want a certain overall character/texture. Problems arise when trying to impose logical / gameplay requirements - this could be a gap to address, maybe by building on the multi-stage techniques outlined in the talk)*
 
-## Karth: WaveFunctionCollapse Is Constraint Solving in the Wild   
+## Karth: Is Constraint Solving in the Wild   
 
 Karth, Isaac, and Adam M. Smith. “WaveFunctionCollapse Is Constraint Solving in the Wild.” In Proceedings of the 12th International Conference on the Foundations of Digital Games, 1–10. Hyannis Massachusetts: ACM, 2017. [https://adamsmith.as/papers/wfc_is_constraint_solving_in_the_wild.pdf](https://adamsmith.as/papers/wfc_is_constraint_solving_in_the_wild.pdf).
 
