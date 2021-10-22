@@ -250,7 +250,7 @@ cannot be overridden by the system" (p.1) "It works *with* the iterative design 
 
     -> *Are there ways to power up a micro-level generator to do better at supporting medium-scale gameplay features?*
 
-  - The macro can be authored with models like grammars, but the authoring process is laborious and difficult. 
+  - The macro can be authored with models like grammars or reactive planning behaviours, but the authoring process is laborious and difficult or requires specialized knowledge unfamiliar to game & level designers. 
 
     -> *Are there ways to help designers express high-level goals or train good models indirectly?*
 
