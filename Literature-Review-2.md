@@ -71,11 +71,11 @@ may generate results that are **beyond human control** as well as **unusable**."
 
 - Adds global minimum and global maximum constraints for the number of instances of particular tiles. Their global min is really pre-placement.
 
-- Adds multiple layers of generation, where selections can be forbidden on an "item" layer based on the collapse of the corresponding site in the "tile" layer below. *(Can this go both ways? Can a decision on the item layer inform tile selection? Or do they need to occur sequentially?*
+- Adds multiple layers of generation, where selections can be forbidden on an "item" layer based on the collapse of the corresponding site in the "tile" layer below. *(Can this go both ways? Can a decision on the item layer inform tile selection? Or do they need to occur sequentially?)*
 
 - Adds distance constraints, specifying a min & max for how close an enemy may spawn to a chest. *(It's not clear how this is implemented into the algorithm - do they propagate a distance field, or check a custom condition when trying to place an enemy/chest?)*
 
-- Applies a "Turing Test" style of evaluation: build a corpus of human-designed and algorithmically-designed levels, and use a survey to measure how frequently a respondent can correctly categorize the levels.
+- Applies a "Turing Test" style of evaluation: build a corpus of human-designed and algorithmically-designed levels, and use a survey to measure how frequently a respondent can correctly categorize the levels. *(This gives another way I can evaluate my work too)*
 
 ## Karth: Constraint Solving in the Wild   
 
