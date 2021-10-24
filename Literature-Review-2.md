@@ -52,6 +52,31 @@ Bucklew, Brian. "Math for Game Developers: Tile-Based Map Generation using Wave 
 
 - *(Seems to show WFC is strong when you don't care that much about the particulars, but just want a certain overall character/texture. Problems arise when trying to impose logical / gameplay requirements - this could be a gap to address, maybe by building on the multi-stage techniques outlined in the talk)*
 
+## Cheng: Controllable Wave Function Collapse
+
+Cheng, Darui, Honglei Han, and Guangzheng Fei. “Automatic Generation of Game Levels Based on Controllable Wave Function Collapse Algorithm,” 37–50, 2020. https://doi.org/10.1007/978-3-030-65736-9_3.
+
+- Outline problems with main families of PCG: *(Gaps!)*
+
+  - "**Constructive** algorithms use fixed algorithms to generate game content at once without testing and
+may generate results that are **beyond human control** as well as **unusable**." (p.2)
+
+   - **Search-based** algorithms require an evaluation function that can assess the quality of a level *(a lofty goal as mentioned in other papers)* and the generate-test-repeat loop has low efficiency.
+
+   - "All **machine learning** methods have a common defect that they all need a **large dataset for training**, but this is not practical in the field of games." (p.2) And a single dataset representative for one game does not help in developing content for a new game with its own distinct style.
+
+   - Argues that **constraint-solving** paradigm helps guarantee playability requirements are met, and gives more means for control.
+
+- Walks through method to derive allowable adjacency constraints from tile symmetries and rotations, and handle the resulting explosion of constraints efficiently. *(Hopefully I'll use a library with this built-in, but could be useful if I need to roll my own. This proposal is still based on a manually-authored tile definition file instead of a more designer-friendly approach like the one in Tessera, below)*
+
+- Adds global minimum and global maximum constraints for the number of instances of particular tiles. Their global min is really pre-placement.
+
+- Adds multiple layers of generation, where selections can be forbidden on an "item" layer based on the collapse of the corresponding site in the "tile" layer below. *(Can this go both ways? Can a decision on the item layer inform tile selection? Or do they need to occur sequentially?*
+
+- Adds distance constraints, specifying a min & max for how close an enemy may spawn to a chest. *(It's not clear how this is implemented into the algorithm - do they propagate a distance field, or check a custom condition when trying to place an enemy/chest?)*
+
+- Applies a "Turing Test" style of evaluation: build a corpus of human-designed and algorithmically-designed levels, and use a survey to measure how frequently a respondent can correctly categorize the levels.
+
 ## Karth: Constraint Solving in the Wild   
 
 Karth, Isaac, and Adam M. Smith. “WaveFunctionCollapse Is Constraint Solving in the Wild.” In Proceedings of the 12th International Conference on the Foundations of Digital Games, 1–10. Hyannis Massachusetts: ACM, 2017. [https://adamsmith.as/papers/wfc_is_constraint_solving_in_the_wild.pdf](https://adamsmith.as/papers/wfc_is_constraint_solving_in_the_wild.pdf).
