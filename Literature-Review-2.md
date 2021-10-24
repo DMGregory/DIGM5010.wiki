@@ -166,6 +166,29 @@ Newgas, Adam. “Tessera: A Practical System for Extended WaveFunctionCollapse.�
 
   Concedes "**Controllability remains an issue**, even with Tessera’s modifications, and we hope future research will streamline the experience for users even further." (p.6) *(Gap: what new forms of control could help designers work with this kind of tool?)*
 
+## Sandhu: Enhancing Wave Function Collapse
+
+Sandhu, Arunpreet, Zeyuan Chen, and Joshua McCoy. “Enhancing Wave Function Collapse with Design-Level Constraints.” In Proceedings of the 14th International Conference on the Foundations of Digital Games, 1–9. San Luis Obispo California USA: ACM, 2019. https://doi.org/10.1145/3337722.3337752.
+
+* Highlights major hurdle in applying constraint solving to design tasks: "Techniques such as constraint satisfaction and ASP for PCG **requires the developer to have a deep understanding** of how these techniques work. In comparison to stochastic techniques, constraint satisfaction requires more information about the design space. The developer **must know how to encode the design knowledge into the system** which can slow down the process entirely." (p.1)
+
+  Suggests WFC succeeds by **giving designers an intuitive means to bridge this gap**, by providing examples / permissible tile matches, rather than learning to code in ASP.
+
+* Unlike other descriptions of the algorithm, this paper puts emphasis on the tiles that have been removed/"banned" from the possibility list for a given site.
+
+* Proposes novel extensions to WFC to change the way it operates.
+
+  * These mostly center around the idea of **attaching a "trigger"** to certain tile/item types, so that when the algorithm chooses to place the marked tile, it pauses WFC the normal WFC evaluation and allows some custom behaviour to modify the map or the operation of the algorithm mid-stream.
+
+     The custom behaviour can force the algorithm to immediately collapse other tiles within a range, short-circuiting the normal minimal entropy heuristic for where to explore next. *(This might be useful for reserving some space for a particular high-entropy structure that tends to be constrained by lower-entropy content aggressively growing to fill all the space)*
+
+     These triggered "force functions" can be used to immediately place a key nearby when a locked door/chest is placed, or vice versa, so they always occur in matched pairs. Or to forbid the placement of enemy/hazard tiles within a zone when a puzzle room tile is placed.
+
+     More broadly, the authors suggest using this to change the weights associated with each potential tile. *(This again reminds me of Dormans' notion of progressing through "registers" of generation parameters as the dungeon is built)*
+
+  * They also introduce a frequency counter, which can be set by the designer/generator in advance and decremented each time a particular tile is placed, forbidding further placements once it hits zero, to enforce a maximum count of that tile which will not be exceeded.
+
+* *(While I don't expect to use the exact extensions the authors propose here, the notion of attaching triggered special behaviours into the middle of WFC seems to have legs, and could make it easier to drive certain kinds of content that would be hard to specify by constraints in advance or fix-up after it's run)*
 
 # Generating / Maintaining Gameplay Semantics
 
