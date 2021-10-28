@@ -59,9 +59,9 @@ Here they switch from a treacherous plateau highland in the first half of the le
 
 ![Descent example](https://github.com/DMGregory/DIGM5010/blob/main/Week5/platformer-descent.png)
 
-Here they offer multiple routes through the first part of the level, for a variety of possible playthroughs:
+Here they offer multiple routes through both the beginning and end of the level, for a variety of possible playthroughs:
 
-![Backtrack example](https://github.com/DMGregory/DIGM5010/blob/main/Week5/platformer-zbacktrack.png)
+![Backtrack example](https://github.com/DMGregory/DIGM5010/blob/main/Week5/platformer-doublenonlinear.png)
 
 These are still rare gems among a lot of more generic levels, and the occasional flat runway with no challenges between start and end, so there is still much more work to do. But as a proof of concept, this gives me confidence that **path-first generation is a promising research direction**.
 
@@ -70,6 +70,8 @@ These are still rare gems among a lot of more generic levels, and the occasional
 **Next Steps** I'd like to investigate include:
 
 - **Using a pathfinding algorithm** like A* rather than a Markov Chain to generate more controllable/less chaotic paths.
+
+- **Incorporating "cell structure"** from [this paper](https://github.com/DMGregory/DIGM5010/wiki/Literature-Review-2#compton-procedural-level-design-for-platform-games) so that these perceived themes and level design traits can be deliberately crafted, rather than arising only by emergent luck.
 
 - Opening this up to **mixed-initiative creation**, where after a path has been authored or generated, a designer can edit the path/geometry and adapt the surrounding level to support this change. I think using a path graph rather than a sequence of beat windows may make this interaction easier to support and more flexible than the scheme used by [Tanagra](https://github.com/DMGregory/DIGM5010/wiki/Literature-Review-2#smith-tanagra---mixed-initiative-level-design), for example.
 
