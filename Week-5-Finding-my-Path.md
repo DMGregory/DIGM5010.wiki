@@ -65,7 +65,15 @@ Here they offer multiple routes through both the beginning and end of the level,
 
 These are still rare gems among a lot of more generic levels, and the occasional flat runway with no challenges between start and end, so there is still much more work to do. But as a proof of concept, this gives me confidence that **path-first generation is a promising research direction**.
 
-[I reached out on Twitter to Dr. Michael Cook](https://twitter.com/D_M_Gregory/status/1453500432614051841), the author of the original explorable explanation I'd set out to replicate in Week 4, and got some [**leads into others who have investigated similar directions**](https://twitter.com/MatthewGuz/status/1453516612238135297), which I will be adding to my reading list.
+[I reached out on Twitter to Dr. Michael Cook](https://twitter.com/D_M_Gregory/status/1453500432614051841), the author of the original explorable explanation I'd set out to replicate in Week 4, and got some leads into others who have investigated similar directions, which I will be adding to my reading list:
+
+ - [Leveraging Multi-Layer Level Representations for Puzzle-Platformer Level Generation](https://www.aaai.org/ocs/index.php/AIIDE/AIIDE17/paper/viewFile/15846/15231)
+
+ - [Procedural Level Generation using Multi-Level Representations with MdMCs](http://www.cig2017.com/wp-content/uploads/2017/08/paper_9.pdf)
+
+ - [Generating Lode Runner Levels by Learning Player Paths with LSTMs](https://arxiv.org/abs/2107.12532)
+
+ - [How to Make Insane, Procedural Platformer Levels](https://www.gamedeveloper.com/design/how-to-make-insane-procedural-platformer-levels) (Cloudberry Kingdom)
 
 **Next Steps** I'd like to investigate include:
 
@@ -78,3 +86,26 @@ These are still rare gems among a lot of more generic levels, and the occasional
 Since the solution is already over 800 lines of code (with comments), I think it would also benefit from porting over to StackBlitz so that I can break up the code into modules for better maintainability.
 
 That's all for this week. [Try the generator live online!](https://codepen.io/DMGregory/pen/dyzNBeo?editors=1111)
+
+
+----
+
+**Edit:**
+
+I noticed a rare bug that could occur in the generator as a result of allowing jumps to proceed diagonally, without passing through the orthogonally-connected cell on either side. Because neither of these "shoulder" cells of the bend get checked or reserved, they could both get filled with solid platform, either before or by a later process. This would occasionally lead to a jump going through the zero-width point where two diagonally adjacent tiles of platform meet.
+
+I added an extra reservation for the "upper" of the two shoulders to keep this clear, so now the jump example from above would look like this:
+
+```
+   n.u
+  n^ vu  n.u
+  j   V n^ __.u
+___   | j  ## vu
+###   ___      Vu
+      ###       ___
+                ###
+```
+
+This prevented rare unsolvable levels, but also increased the failure rate of the generator, and resulted in somewhat less varied and interesting levels (fewer aerial platforms can spawn because of the extra reservations blocking them). So for my next iteration, I'll need to look into more permissive ways to generate passable diagonal arcs without overly restricting nearby platform-building.
+
+In this update, I also added a chance to widen single-block-wide plateaus, to make the levels a bit less fiendish. 😉
