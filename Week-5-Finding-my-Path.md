@@ -72,6 +72,7 @@ These are still rare gems among a lot of more generic levels, and the occasional
  - [Procedural Level Generation using Multi-Level Representations with MdMCs](http://www.cig2017.com/wp-content/uploads/2017/08/paper_9.pdf)
 
  - [Generating Lode Runner Levels by Learning Player Paths with LSTMs](https://arxiv.org/abs/2107.12532)
+     - References [Exploring Level Blending across Platformers via Paths and Affordances](https://arxiv.org/abs/2009.06356v1)
 
  - [How to Make Insane, Procedural Platformer Levels](https://www.gamedeveloper.com/design/how-to-make-insane-procedural-platformer-levels) (Cloudberry Kingdom)
 
