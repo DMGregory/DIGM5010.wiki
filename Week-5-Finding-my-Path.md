@@ -73,7 +73,7 @@ These are still rare gems among a lot of more generic levels, and the occasional
 
  - [Generating Lode Runner Levels by Learning Player Paths with LSTMs](https://arxiv.org/abs/2107.12532), which references...
      -  [Exploring Level Blending across Platformers via Paths and Affordances](https://arxiv.org/abs/2009.06356v1)
-     -  [Learning player tailored content from observation: Platformer level generation from video traces using lstms](https://www.aaai.org/ocs/index.php/AIIDE/AIIDE16/paper/viewPaper/14069)
+     -  [Learning player tailored content from observation: Platformer level generation from video traces using LSTMs](https://www.aaai.org/ocs/index.php/AIIDE/AIIDE16/paper/viewPaper/14069)
 
  - [How to Make Insane, Procedural Platformer Levels](https://www.gamedeveloper.com/design/how-to-make-insane-procedural-platformer-levels) (Cloudberry Kingdom)
 
