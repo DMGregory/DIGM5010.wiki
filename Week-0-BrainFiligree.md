@@ -32,7 +32,7 @@ Because an empty loop would either be a no-op or an infinite loop (either the co
 - `↬` Empty counter-clockwise loop: advance one unit along the output curve
 - `↫` Empty clockwise loop: rewind one unit along the output curve
 - `(` Counter-clockwise loop start: jump ahead to the matching `)` if the current segment of the output curve has zero (straight) or negative (counter-clockwise) curvature
-- `)` Counter-clockwise loop end: jump back to the matching `)` if the current segment of the output curve has positive (clockwise) curvature
+- `)` Counter-clockwise loop end: jump back to the matching `(` if the current segment of the output curve has positive (clockwise) curvature
 - `[` Clockwise loop start: jump ahead to the matching `]` if the current segment of the output curve has zero (straight) or positive (clockwise) curvature
 - `]` Clockwise loop end: jump back to the matching `[` if the current segment of the output curve has negative (counter-clockwise) curvature
 
